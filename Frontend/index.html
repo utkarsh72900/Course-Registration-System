@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Course Registration System</h1>
+        <p id="welcome-message">Welcome! Select your courses.</p>
+        <div style="margin-top: 15px;">
+            <button id="change-program-btn" class="hidden" onclick="showProgramSelection()" style="margin-right: 10px; background: #6366f1; color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">Change Program</button>
+            <button onclick="logout()" style="padding: 8px 20px; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; cursor: pointer; font-weight: 600;">Logout</button>
+        </div>
+    </header>
+
+    <section id="registered-status" class="registered-status hidden">
+        <h2>Already Registered</h2>
+        <p>You have already completed your course registration. Registration is allowed only one time.</p>
+        <button onclick="printSlip()">Print Slip</button>
+    </section>
+
+    <section id="registration-slip" class="registration-slip hidden">
+        <div class="slip-header">
+            <div>
+                <p class="slip-label">Course Registration Slip</p>
+                <h2>Course Registration System</h2>
+            </div>
+            <p id="slip-date"></p>
+        </div>
+        <div class="slip-student">
+            <p><strong>Student:</strong> <span id="slip-student-name"></span></p>
+            <p><strong>Email:</strong> <span id="slip-student-email"></span></p>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Program</th>
+                    <th>Credits</th>
+                    <th>Schedule</th>
+                </tr>
+            </thead>
+            <tbody id="slip-course-list"></tbody>
+        </table>
+        <div class="slip-total">
+            <strong>Total Credits:</strong> <span id="slip-total-credits"></span>
+        </div>
+    </section>
+
+    <!-- Program Selection View -->
+    <div id="program-selection-page">
+        <h2 style="text-align: center; margin-bottom: 30px; font-size: 2rem;">Select Your Program</h2>
+        <div class="program-grid">
+            <div class="program-card" data-program="Computer Science">
+                <h3>Computer Science</h3>
+                <p>Software Engineering, Data Structures, Algorithms</p>
+            </div>
+            <div class="program-card" data-program="Mathematics">
+                <h3>Mathematics</h3>
+                <p>Calculus, Linear Algebra, Statistics</p>
+            </div>
+            <div class="program-card" data-program="Physics">
+                <h3>Physics</h3>
+                <p>Mechanics, Quantum Physics, Thermodynamics</p>
+            </div>
+            <div class="program-card" data-program="English">
+                <h3>English</h3>
+                <p>Literature, Composition, Creative Writing</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Portal View -->
+    <main id="course-portal" class="hidden">
+        <!-- Available Courses Section -->
+        <section>
+            <h2 id="current-program-title">Available Courses</h2>
+            <div id="course-list" class="course-grid">
+                <!-- Courses will be injected here by script.js -->
+            </div>
+        </section>
+
+        <!-- Selected Courses Sidebar -->
+        <section class="selected-section">
+            <h2>Your Selection</h2>
+            <div id="selected-courses">
+                <p class="empty-message">No courses selected yet.</p>
+            </div>
+            
+            <div class="summary">
+                <p>Total Credits: <span id="total-credits">0</span> / 10</p>
+                <button id="register-btn" disabled>Complete Registration</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Registration Success Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Registration Successful!</h2>
+            <p>You have successfully registered for:</p>
+            <ul id="registered-list"></ul>
+            <button id="print-slip-btn">Print Slip</button>
+            <button id="close-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Print Preview Modal -->
+    <div id="print-preview-modal" class="print-preview-modal hidden">
+        <div class="print-preview-content">
+            <div class="print-preview-actions">
+                <h2>Print Preview</h2>
+                <div>
+                    <button id="print-now-btn">Print Now</button>
+                    <button id="close-print-preview-btn">Close</button>
+                </div>
+            </div>
+            <div id="print-preview-body" class="registration-slip print-preview-slip"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
